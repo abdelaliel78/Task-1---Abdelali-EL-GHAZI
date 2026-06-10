@@ -2,18 +2,19 @@
 
 from google import genai
 
-# The API key
-GIMINI_API_KEY = "AIzaSyCQcETJkMeUdMS1HexpkkVcJYKSY7VMsUo"
+GIMINI_API_KEY = "AQ.Ab8RN6LGqIiGg3FM3hhMpOEaLBFp9Prxd1wNRbSnCcQSw70OJA"
 
-genai.configure(api_key = GIMINI_API_KEY)
-model = genai.GenerativeModel("gemini-3-flash-preview")
+client = genai.Client(api_key = GIMINI_API_KEY)
 
 # Function to ask the model and get the reponse :
-def gimini_asking(message):
+def gemini_asking(message):
     try:
-        response = model.generate_content(message)
+        response = client.models.generate_content(
+            model="gemini-2.0-flash",
+            contents = message
+        )
         return response.text
-    except Exception as e :
+    except Exception as e:
         return f"Error : {e}"
     
 
@@ -45,5 +46,5 @@ while True:
         
     # the case where the message is not in the dictionary :        
     else :
-        response = gimini_asking(message)
+        response = gemini_asking(message)
         print("bot : ", response)
